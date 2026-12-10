@@ -16,9 +16,10 @@ bibliography: references.bib
 suppress-bibliography: true
 ---
 
-works and needs a narrative.
+works but needs a narrative.
 
 ```{r}
+library(tidyverse)
 library(arrow)
 library(DBI)
 library(duckdb)
@@ -34,6 +35,56 @@ con <- dbConnect(duckdb())
 # DuckDB requires the `httpfs` extension
 dbExecute(con, "INSTALL httpfs; LOAD httpfs;")
 ```
+
+First look at the data from one parquet table...  November of 2020.
+
+```{r}
+#| output: false
+
+dbExecute(
+  con,
+  "CREATE OR REPLACE VIEW nyc_taxi_nov20 AS 
+                SELECT * 
+                FROM read_parquet('https://arrow-datasets.s3.amazonaws.com/nyc-taxi-tiny/year=2020/month=11/part-0.parquet')"
+)
+```
+
+```{sql}
+--| connection: con
+--| fenced: true
+--| output.var: rides_nov20
+
+SELECT sum(passenger_count) AS num_passenger, CAST(pickup_datetime AS DATE) AS pickup_date
+FROM nyc_taxi_nov20
+GROUP BY pickup_date;
+```
+
+```{r}
+rides_nov20 |>
+  ggplot(aes(x = pickup_date, y = num_passenger)) +
+  geom_point() +
+  geom_vline(xintercept = as.Date("2020-11-26"), color = "seagreen4") +
+  geom_text(
+    label = "Thanksgiving",
+    x = as.Date("2020-11-26"),
+    y = 114,
+    color = "seagreen4"
+  ) +
+  geom_point(
+    data = rides_nov20 |> filter(pickup_date == as.Date("2020-11-26")),
+    aes(x = pickup_date, y = num_passenger),
+    color = "seagreen4"
+  ) +
+  theme_minimal() +
+  labs(
+    x = "Pickup date",
+    y = "number of passengers",
+    title = "Total number of riders in November of 2020"
+  )
+```
+
+
+But really, we'd like to use all 158 datasets from 2009 to 2021.
 
 ```{r}
 #| output: false
