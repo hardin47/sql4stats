@@ -4155,17 +4155,23 @@ vertical-align: -.125em;
 </header>
 
 
+<p>Our resource is designed to help educators engage with relational databases and modern data formats. In order for students to practice what they are learning, they need to access to datasets of different types. Because of the tendancy of bots to scan the internet looking to attack unprotected databases, most SQL servers live behind privacy walls and have secret passwords. We have, however, found a number of public SQL and parquet databases that can be used in the classroom.</p>
 <section id="public-sql-data" class="level2">
 <h2 class="anchored" data-anchor-id="public-sql-data">Public SQL data</h2>
-<p>MDSR: https://mdsr-book.github.io/mdsr3e/15-sqlI.html#sec-dplyr-sql (note, in the workshop last year, we used a lot of the MDSR ideas. i think we should use a different example!)</p>
-<p>auditory: https://www.science.smith.edu/wai-database/</p>
-<p>huge database: https://relational.fel.cvut.cz/</p>
+<ul>
+<li><p>The textbook <a href="https://mdsr-book.github.io/mdsr3e/15-sqlI.html#sec-dplyr-sql" target="_blank">Modern Data Science in R</a> describes the <strong>mdsr</strong> R package which includes functions like <code>dbConnect_scidb()</code> for connecting to two databases: <code>airlines</code> and <code>imdb</code>.</p></li>
+<li><p>Dr. Susan E. Voss and colleagues have posted an <a href="https://www.science.smith.edu/wai-database/" target="_blank">auditory database</a> to host data from more than 40 studies on wideband acoustic immittance research on noninvasive auditory diagnostic tools.</p></li>
+<li><p>Researchers from the Czech Technical Univeristy in Prague host almost <a href="https://relational.fel.cvut.cz/" target="_blank">150 SQL databases on a public MySQL server</a>.</p></li>
+</ul>
 </section>
 <section id="public-parquet-files" class="level2">
 <h2 class="anchored" data-anchor-id="public-parquet-files">Public parquet files</h2>
 <ul>
-<li><p>NYC 311 calls (these are not parquet files!) – https://www.nyc.gov/opendata/news/all-news/311-Service-Requests-Updates</p></li>
-<li><p>full airline database – https://community.amstat.org/jointscsg-section/dataexpo/dataexpo202136710288</p></li>
+<li><p>Hugging Face hosts <a href="https://huggingface.co/datasets?search=parquet" target="_blank">many of its datasets</a> as parquet files.</p></li>
+<li><p><a href="https://registry.opendata.aws/tag/parquet/" target="_blank">Registry of Open Data on AWS</a> has many datasets saved as parquet files.</p></li>
+<li><p><a href="https://data.cityofchicago.org/Service-Requests/311-Service-Requests/v6vf-nfxy/data_preview" target="_blank">Chicago Safety Data311 calls reported</a> to the city of Chicago (daily updates).</p></li>
+<li><p>NYC Taxi &amp; Limousine Commission hosts all of the <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" target="_blank">trip record data</a> as parquet files.</p></li>
+<li><p>The Computing, Government, and Graphics sections of the American Statistical Association compiled <a href="https://community.amstat.org/jointscsg-section/dataexpo/dataexpo202136710288" target="_blank">airline data from 1987 to 2024</a> for the 2025 Expo Challenge.</p></li>
 </ul>
 
 

@@ -16,19 +16,27 @@ bibliography: references.bib
 suppress-bibliography: true
 ---
 
+Our resource is designed to help educators engage with relational databases and modern data formats. In order for students to practice what they are learning, they need to access to datasets of different types. Because of the tendancy of bots to scan the internet looking to attack unprotected databases, most SQL servers live behind privacy walls and have secret passwords. We have, however, found a number of public SQL and parquet databases that can be used in the classroom.
+
 ## Public SQL data
 
-MDSR: https://mdsr-book.github.io/mdsr3e/15-sqlI.html#sec-dplyr-sql  (note, in the workshop last year, we used a lot of the MDSR ideas.  i think we should use a different example!)
+* The textbook <a href = "https://mdsr-book.github.io/mdsr3e/15-sqlI.html#sec-dplyr-sql" target = "_blank">Modern Data Science in R</a> describes the **mdsr** R package which includes functions like `dbConnect_scidb()` for connecting to two databases: `airlines` and `imdb`.
 
-auditory: https://www.science.smith.edu/wai-database/
+* Dr. Susan E. Voss and colleagues have posted an <a href = "https://www.science.smith.edu/wai-database/" target = "_blank">auditory database</a> to host data from more than 40 studies on wideband acoustic immittance research on noninvasive auditory diagnostic tools.
 
-huge database: https://relational.fel.cvut.cz/
+* Researchers from the Czech Technical Univeristy in Prague host almost <a href = "https://relational.fel.cvut.cz/" target = "_blank">150 SQL databases on a public MySQL server</a>. 
 
 ## Public parquet files
 
-* NYC 311 calls (these are not parquet files!) -- https://www.nyc.gov/opendata/news/all-news/311-Service-Requests-Updates
+* Hugging Face hosts <a href = "https://huggingface.co/datasets?search=parquet" target = "_blank">many of its datasets</a> as parquet files. 
 
-* full airline database -- https://community.amstat.org/jointscsg-section/dataexpo/dataexpo202136710288
+* <a href = "https://registry.opendata.aws/tag/parquet/" target = "_blank">Registry of Open Data on AWS</a> has many datasets saved as parquet files.
+
+* <a href = "https://data.cityofchicago.org/Service-Requests/311-Service-Requests/v6vf-nfxy/data_preview" target = "_blank">Chicago Safety Data311 calls reported</a> to the city of Chicago (daily updates).
+
+* NYC Taxi & Limousine Commission hosts all of the <a href = "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" target = "_blank">trip record data</a> as parquet files.
+
+* The Computing, Government, and Graphics sections of the American Statistical Association compiled <a href = "https://community.amstat.org/jointscsg-section/dataexpo/dataexpo202136710288" target = "_blank">airline data from 1987 to 2024</a> for the 2025 Expo Challenge.
 
 
 

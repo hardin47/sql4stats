@@ -1,9 +1,102 @@
 ---
 title: "Full parquet example"
-format: html
+format:
+  html:
+    embed-resources: true
+    theme: 
+      - cosmo
+      - global_style.scss
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    code-summary: "Show the code"
+    warning: false
+    message: false
+bibliography: references.bib
+suppress-bibliography: true
 ---
 
+works and needs a narrative.
 
-Walk through a full example querying local parquet files using SQL.
+```{r}
+library(arrow)
+library(DBI)
+library(duckdb)
+```
 
+
+```{r}
+#| output: false
+
+# set up the connection to the local DuckDB location
+con <- dbConnect(duckdb())
+
+# DuckDB requires the `httpfs` extension
+dbExecute(con, "INSTALL httpfs; LOAD httpfs;")
+```
+
+```{r}
+#| output: false
+# set up the URLs for the files we want to load
+
+years_full <- 2009:2021
+months_full <- 1:12
+
+urls <- c(
+  as.vector(outer(years_full, months_full, function(y, m) {
+    sprintf(
+      "https://arrow-datasets.s3.amazonaws.com/nyc-taxi-tiny/year=%d/month=%d/part-0.parquet",
+      y,
+      m
+    )
+  })),
+  sprintf(
+    "https://arrow-datasets.s3.amazonaws.com/nyc-taxi-tiny/year=2022/month=%d/part-0.parquet",
+    1:2
+  )
+)
+
+length(urls) # should be 158
+```
+
+```{r}
+#| output: false
+# Create an alias for the `read_parquet()` file, for later
+# note `dbExecute()` instead of `dbGetQuery()`
+
+url_list_sql <- paste0("['", paste(urls, collapse = "', '"), "']")
+
+create_view_sql <- paste0(
+    "CREATE OR REPLACE VIEW nyc_taxi AS SELECT * FROM read_parquet(",
+    url_list_sql,
+    ")"
+)
+
+dbExecute(con, create_view_sql)
+```
+
+
+```{r}
+dbGetQuery(
+  con,
+  "SELECT * 
+        FROM nyc_taxi
+        LIMIT 5;"
+)
+```
+
+```{r}
+dbGetQuery(
+  con,
+  "SELECT rate_code, year,
+          SUM(payment_type = 'Credit card') / COUNT(payment_type) AS perc_card,
+          SUM(payment_type = 'Cash') / COUNT(payment_type) AS perc_cash,
+          SUM(payment_type <> 'Cash' AND payment_type <> 'Credit card') / COUNT(payment_type) AS perc_other,
+          COUNT(payment_type) AS num_rides
+        FROM nyc_taxi
+    GROUP BY rate_code, year
+    HAVING num_rides > 0 AND rate_code IS NOT NULL
+    ORDER BY rate_code, year;"
+)
+```
 
