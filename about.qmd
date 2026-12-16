@@ -17,6 +17,9 @@ Hi, I'm Sebastian, a member of the class of 2029 at <a href = "https://pomona.ed
 #  Jo Hardin
 Hi, I'm Jo, and I teach at Pomona College in the <a href = "https://www.pomona.edu/academics/departments/mathematics-statistics" target = "_blank">Department of Mathematics and Statistics</a>. My research centers on deriving robust methods to analyze biological high throughput data. Additionally, I think a lot about trying to improve statistics and data science education. In my free time I love to run and read.
 
+#  Nick Horton
+Hi, I'm Nick, and I teach at Amherst College in the <a href = "https://www.amherst.edu/academiclife/departments/statistics" target = "_blank">Department of Statistics</a>. My research centers on methods for the analysis of incomplete and clustered data. Like Jo, I've focused a lot of my attention in recent years on ways to foster data and computing skills for students. In my free time I like to bike and explore our local [rail trails](https://www.google.com/maps/d/viewer?mid=1bAj3OS51QEDjkVEXLU7R5_lXpoxXh3x9&usp=sharing).
+
 # Acknowledgments
 
 This project was supported by the <a href = "https://www.pomona.edu/administration/academic-dean/funding/student-research-opportunities/surp" target = "_blank">Summer Undergraduate Research Program (SURP)</a> at Pomona College and the <a href = "https://www.pomona.edu/academics/departments/mathematics-statistics/resources/kenneth-cooke-summer-research-fellowship" target = "_blank">Kenneth Cooke Research Fellowship</a>, whose funding made this work possible. 
