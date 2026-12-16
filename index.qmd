@@ -11,11 +11,58 @@ format:
 
   <p style="font-size: clamp(1.5rem, 2.5vw, 3rem); color: #6c757d; margin-top: 0.5rem; font-style: italic;">A data science resource for statisticians</p>
 
-  <p style="margin-top: 2rem; color: #2747b0;">Welcome to the SQL for Statistics site! This site is designed to help you learn SQL in the context of statistical analysis. Here, you'll find tutorials, examples, and resources that will guide you through using SQL to manipulate and analyze data effectively. Whether you're a beginner or looking to enhance your SQL skills for statistical applications, this site has something for you.</p>
+<p style="margin-top: 2rem; color: #2747b0;">Welcome to the SQL for Statistics site!
+This site is designed to help you learn about SQL (structured query language) in the context of statistical analysis.
+SQL is a programming language used to create, store, update, manage, and retrieve data that is stored inside relational databases.
+Here, you'll find tutorials, examples, and resources that will guide you through using SQL to access and analyze data effectively.
+Whether you're a beginner or looking to enhance your SQL and database skills for statistical applications, this site has something for you.</p>
 </div>
 ```
 
 
 # A roadmap
 
+Most modern computers feature fast processors and considerable random access memory (RAM).
+These facilitate the entire data analysis cycle with small or medium sized dataset.
+However, many datasets are too large to be comfortably loaded into RAM or they may feature multiple large tables that need to be combined for analysis.
+
+**Relational databases** provide an efficient way to process large datasets.
+These tools, first developed in the 1970's, split data into separate tables linked with shared keys to minimize redundancy (CITE).
+Rows in these tables hold individual values (or entities), and columns define variables or attributes.
+
+Relational databases follow Hadley Wickham's Tidy Data principles [@tidydata].
+Users can access data from a database using Structured Query Language (SQL).
+
+This site provides guidance about SQL for data analysis.
+
+Foundations:
+
+- A quick intro to relational databases and SQL
+- SQL: indexing and B-trees
+- SQL: joins
+- File Formats, Parquet, and DuckDB 
+
+Tutorials:
+
+- SQL upload guide
+- SQL in R, 3 ways
+- Full parquet example
+- Pivot types
+- ggsql as an engine
+- Public SQL data
+
+Real World comparisons:
+
+- Native DuckDB vs. direct querying
+- Parquet querying time exploration
+- Join algorithms and order
+
+More Resources:
+
+- Informational sources
+- relevant R packages
+- FAQ about data technologies
+
+
+Note an issue or have a suggestion? Please post an issue at https://github.com/hardin47/sql4stats.
 
